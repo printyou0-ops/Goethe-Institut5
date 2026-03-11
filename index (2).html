@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معهد جوته للعلوم واللغات - التصنيفات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold:        #c9a84c;
+            --gold-light:  #f0d080;
+            --gold-dark:   #8b6914;
+            --platinum:    #e8e8f0;
+            --accent:      #66023c;
+            --accent2:     #a0185a;
+            --moni-color:  #00ddb3;
+            --bg-dark:     #3b0126;
+            --bg-card:     rgba(255,255,255,0.05);
+            --bg-card2:    rgba(201,168,76,0.09);
+            --border:      rgba(201,168,76,0.25);
+            --text-main:   #e8e8f0;
+            --text-muted:  #8a8aaa;
+            --shadow-gold: rgba(201,168,76,0.35);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: 'Tajawal', 'Segoe UI', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.7;
+            min-height: 100vh;
+            padding: 30px 20px;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(90,0,40,0.55) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 40% at 80% 100%, rgba(20,0,10,0.45) 0%, transparent 50%);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: rgba(55,1,35,0.97);
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 30px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,168,76,0.1);
+        }
+
+        /* ── HEADER ── */
+        .header {
+            background: linear-gradient(160deg, #2a0018 0%, #3b0126 50%, #1e0012 100%);
+            padding: 60px 50px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .header-line {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 35px;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+
+        .logo-img {
+            width: 160px;
+            height: auto;
+            background: rgba(255,255,255,0.06);
+            padding: 14px 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(201,168,76,0.3);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4), 0 0 20px rgba(201,168,76,0.08);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .logo-img:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.5), 0 0 30px rgba(201,168,76,0.2);
+        }
+
+        .header h1 {
+            color: var(--gold-light);
+            font-size: 2.4em;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 40px rgba(201,168,76,0.3);
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 1.05em;
+            font-weight: 300;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── STATS BAR ── */
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            padding: 35px 30px;
+            background: linear-gradient(135deg, rgba(20,0,12,0.5) 0%, rgba(80,0,40,0.35) 100%);
+            border-bottom: 1px solid rgba(102,2,60,0.3);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 160px;
+            position: relative;
+        }
+
+        .stat-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 15%;
+            height: 70%;
+            width: 1px;
+            background: linear-gradient(180deg, transparent, rgba(160,24,90,0.5), transparent);
+        }
+
+        .stat-number {
+            font-size: 2.8em;
+            font-weight: 900;
+            display: block;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #ffe47a, #d4a84c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.95em;
+            color: #f0c8d8;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── CONTENT ── */
+        .content { padding: 55px 45px; }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 45px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        /* ── CARDS ── */
+        .rankings { display: flex; flex-direction: column; gap: 24px; }
+
+        .rank-card {
+            background: var(--bg-card);
+            border-radius: 18px;
+            padding: 28px 32px;
+            border: 1px solid rgba(255,255,255,0.07);
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            backdrop-filter: blur(6px);
+        }
+
+        .rank-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+        }
+
+        .rank-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255,255,255,0.14);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        /* FIRST PLACE */
+        .rank-card.first-place {
+            background: var(--bg-card2);
+            border: 1px solid rgba(201,168,76,0.4);
+            padding: 38px 40px;
+            box-shadow: 0 0 0 1px rgba(201,168,76,0.1), 0 25px 70px rgba(0,0,0,0.5), 0 0 60px rgba(201,168,76,0.08);
+        }
+
+        .rank-card.first-place::before {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+        }
+
+        .rank-card.first-place::after {
+            content: '👑';
+            position: absolute;
+            top: 18px;
+            left: 22px;
+            font-size: 1.6em;
+            filter: drop-shadow(0 0 8px rgba(201,168,76,0.6));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .rank-card.first-place:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 0 1px rgba(201,168,76,0.2), 0 30px 80px rgba(0,0,0,0.55), 0 0 80px rgba(201,168,76,0.12);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(-8px); }
+        }
+
+        /* RANK BADGE */
+        .rank-badge {
+            flex-shrink: 0;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7em;
+            font-weight: 900;
+            background: rgba(255,255,255,0.07);
+            border: 2px solid rgba(255,255,255,0.12);
+            color: var(--text-muted);
+        }
+
+        .first-place .rank-badge {
+            width: 84px;
+            height: 84px;
+            font-size: 2.2em;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+            border: 2px solid var(--gold-light);
+            color: #1a0e00;
+            box-shadow: 0 0 30px var(--shadow-gold), inset 0 1px 0 rgba(255,255,255,0.3);
+            animation: glow 2.5s ease-in-out infinite;
+        }
+
+        .rank-badge.second {
+            background: linear-gradient(135deg, #555, #aaa, #ddd);
+            border-color: #bbb;
+            color: #111;
+        }
+
+        .rank-badge.third {
+            background: linear-gradient(135deg, #7a3f10, #cd7f32, #e8a87c);
+            border-color: #cd7f32;
+            color: #fff;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 25px rgba(201,168,76,0.4); }
+            50%       { box-shadow: 0 0 45px rgba(201,168,76,0.7); }
+        }
+
+        /* RANK INFO */
+        .rank-info { flex: 1; }
+
+        .presenter-name {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .first-place .presenter-name {
+            font-size: 1.85em;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ── MONI BARAK HIGHLIGHT ── */
+        .adapted-from {
+            font-size: 0.9em;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+
+        .adapted-from.moni-barak {
+            font-size: 1em;
+            font-style: normal;
+            font-weight: 700;
+            color: var(--moni-color);
+            background: rgba(0,221,179,0.08);
+            display: inline-block;
+            padding: 5px 16px;
+            border-radius: 30px;
+            border: 1px solid rgba(0,221,179,0.4);
+            margin-bottom: 14px;
+            text-shadow: 0 0 22px rgba(0,221,179,0.45);
+            letter-spacing: 0.3px;
+        }
+
+        .presentation-title {
+            font-size: 1.2em;
+            color: rgba(232,232,240,0.85);
+            font-weight: 500;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .first-place .presentation-title {
+            font-size: 1.45em;
+            color: rgba(232,232,240,0.95);
+            font-weight: 600;
+        }
+
+        /* RATING PILL */
+        .rating-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(102,2,60,0.18);
+            border: 1px solid rgba(160,24,90,0.45);
+            color: #d4507a;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 1.05em;
+            font-weight: 700;
+        }
+
+        .first-place .rating-container {
+            background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(240,208,128,0.1));
+            border: 1px solid rgba(201,168,76,0.5);
+            color: var(--gold-light);
+            padding: 10px 28px;
+            font-size: 1.25em;
+            box-shadow: 0 4px 20px rgba(201,168,76,0.2);
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            background: rgba(20,0,12,0.95);
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            text-align: center;
+            padding: 28px 30px;
+            font-size: 0.9em;
+            line-height: 2;
+        }
+
+        .footer a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .footer a:hover { color: var(--gold-light); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .header { padding: 40px 24px 35px; }
+            .header h1 { font-size: 1.7em; }
+            .logo-img { width: 120px; }
+            .content { padding: 35px 20px; }
+            .rank-card { flex-direction: column; align-items: flex-start; padding: 22px 20px; }
+            .rank-card.first-place { padding: 28px 22px; }
+            .rank-badge { width: 54px; height: 54px; font-size: 1.4em; }
+            .first-place .rank-badge { width: 70px; height: 70px; font-size: 1.9em; }
+            .rank-card.first-place::after { top: 14px; left: 16px; font-size: 1.2em; }
+            .presenter-name { font-size: 1.2em; }
+            .first-place .presenter-name { font-size: 1.5em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-line"></div>
+            <div class="logo-container">
+                <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/be634b0b-8d7b-40c2-a44d-3869eb90350b" alt="معهد جوته" class="logo-img">
+                <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/98a6761c-e6c8-45f4-9266-94414797cd45" alt="علم ألمانيا" class="logo-img">
+            </div>
+            <h1>معهد جوته للعلوم واللغات</h1>
+            <p>Goethe-Institut für Wissenschaft und Sprachen</p>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-number">A2</span>
+                <span class="stat-label">المستوى التعليمي</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">886</span>
+                <span class="stat-label">إجمالي العروض التقديمية</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">+100</span>
+                <span class="stat-label">خبير مراجع</span>
+            </div>
+        </div>
+
+        <main class="content">
+            <h2 class="section-title">العروض التقديمية الأعلى تقييمًا</h2>
+
+            <div class="rankings">
+
+                <article class="rank-card first-place">
+                    <div class="rank-badge">1</div>
+                    <div class="rank-info">
+                        <h3 class="presenter-name">طارق الدسوقي</h3>
+                        <p class="adapted-from moni-barak">✦ مقتبس من: مني براك</p>
+                        <h4 class="presentation-title">تحديات انتقال طلاب التمريض إلى الحياة المهنية</h4>
+                        <div class="rating-container">
+                            <span>التقييم: 90%</span>
+                            <span>⭐</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="rank-card">
+                    <div class="rank-badge second">2</div>
+                    <div class="rank-info">
+                        <h3 class="presenter-name">سارة الرشيدي</h3>
+                        <p class="adapted-from">مقتبس من: ياسر الحسيني</p>
+                        <h4 class="presentation-title">استخدام تكنولوجيا النانو</h4>
+                        <div class="rating-container">
+                            <span>التقييم: 87%</span>
+                            <span>⭐</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="rank-card">
+                    <div class="rank-badge third">3</div>
+                    <div class="rank-info">
+                        <h3 class="presenter-name">مايا رشدي</h3>
+                        <p class="adapted-from">مقتبس من: وائل الشيمي</p>
+                        <h4 class="presentation-title">العزل والتقدير الكمي</h4>
+                        <div class="rating-container">
+                            <span>التقييم: 85%</span>
+                            <span>⭐</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 معهد جوته للعلوم واللغات | جميع الحقوق محفوظة</p>
+            <p>للمزيد من المعلومات: <a href="https://www.goethe.de/ins/eg/ar/index.html" target="_blank">زيارة الموقع الرسمي</a></p>
+        </footer>
+    </div>
+</body>
+</html>
